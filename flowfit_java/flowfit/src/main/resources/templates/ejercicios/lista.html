@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowFit - Ejercicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/dashboard.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-dumbbell me-2"></i>
+                FlowFit
+            </a>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 bg-white shadow-sm min-vh-100">
+                <div class="p-3">
+                    <div class="nav flex-column nav-pills">
+                        <a href="/" class="nav-link mb-2">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                        <a href="/clientes" class="nav-link mb-2">
+                            <i class="fas fa-users me-2"></i>Clientes
+                        </a>
+                        <a href="/entrenadores" class="nav-link mb-2">
+                            <i class="fas fa-user-tie me-2"></i>Entrenadores
+                        </a>
+                        <a href="/ejercicios" class="nav-link mb-2 active">
+                            <i class="fas fa-dumbbell me-2"></i>Ejercicios
+                        </a>
+                        <a href="/rutinas" class="nav-link mb-2">
+                            <i class="fas fa-list-check me-2"></i>Rutinas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10">
+                <div class="container-fluid py-4">
+                    <!-- Header Section -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 class="h3 mb-0 text-primary">
+                            <i class="fas fa-dumbbell me-2"></i>
+                            Gestión de Ejercicios
+                        </h1>
+                        <a href="/ejercicios/nuevo" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Nuevo Ejercicio
+                        </a>
+                    </div>
+
+                    <!-- Mensajes Flash -->
+                    <div th:if="${mensaje}" class="alert alert-dismissible fade show" 
+                         th:classappend="${tipo == 'success' ? 'alert-success' : 'alert-danger'}" role="alert">
+                        <i th:class="${tipo == 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-triangle'} me-2"></i>
+                        <span th:text="${mensaje}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <!-- Tabla de Ejercicios -->
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-list me-2"></i>Lista de Ejercicios
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(ejercicios)}" class="text-center py-5">
+                                <i class="fas fa-dumbbell text-muted" style="font-size: 3rem;"></i>
+                                <p class="text-muted mt-3 mb-0">No hay ejercicios registrados</p>
+                                <a href="/ejercicios/nuevo" class="btn btn-primary mt-3">
+                                    <i class="fas fa-plus me-2"></i>Agregar primer ejercicio
+                                </a>
+                            </div>
+                            
+                            <div th:if="${!#lists.isEmpty(ejercicios)}" class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nombre</th>
+                                            <th>Descripción</th>
+                                            <th>Grupo Muscular</th>
+                                            <th>Dificultad</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="ejercicio : ${ejercicios}">
+                                            <td th:text="${ejercicio.id}" class="fw-bold"></td>
+                                            <td th:text="${ejercicio.nombre}" class="fw-semibold"></td>
+                                            <td>
+                                                <span th:text="${#strings.abbreviate(ejercicio.descripcion, 50)}" 
+                                                      th:title="${ejercicio.descripcion}"></span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary" th:text="${ejercicio.grupoMuscular}"></span>
+                                            </td>
+                                            <td>
+                                                <span class="badge" 
+                                                      th:classappend="${ejercicio.dificultad == 'FACIL' ? 'bg-success' : 
+                                                                     ejercicio.dificultad == 'INTERMEDIO' ? 'bg-warning' : 'bg-danger'}"
+                                                      th:text="${ejercicio.dificultad}"></span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a th:href="@{/ejercicios/editar/{id}(id=${ejercicio.id})}" 
+                                                       class="btn btn-sm btn-outline-primary" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a th:href="@{/ejercicios/eliminar/{id}(id=${ejercicio.id})}" 
+                                                       class="btn btn-sm btn-outline-danger" title="Eliminar"
+                                                       onclick="return confirm('¿Está seguro de eliminar este ejercicio?')">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Total de ejercicios: <span th:text="${#lists.size(ejercicios)}" class="fw-bold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${ejercicio.id != null ? 'Editar Ejercicio - FlowFit' : 'Nuevo Ejercicio - FlowFit'}">FlowFit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/dashboard.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-dumbbell me-2"></i>
+                FlowFit
+            </a>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 bg-white shadow-sm min-vh-100">
+                <div class="p-3">
+                    <div class="nav flex-column nav-pills">
+                        <a href="/" class="nav-link mb-2">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                        <a href="/clientes" class="nav-link mb-2">
+                            <i class="fas fa-users me-2"></i>Clientes
+                        </a>
+                        <a href="/entrenadores" class="nav-link mb-2">
+                            <i class="fas fa-user-tie me-2"></i>Entrenadores
+                        </a>
+                        <a href="/ejercicios" class="nav-link mb-2 active">
+                            <i class="fas fa-dumbbell me-2"></i>Ejercicios
+                        </a>
+                        <a href="/rutinas" class="nav-link mb-2">
+                            <i class="fas fa-list-check me-2"></i>Rutinas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10">
+                <div class="container-fluid py-4">
+                    <!-- Header Section -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h1 class="h3 mb-0 text-primary">
+                                <i class="fas fa-dumbbell me-2"></i>
+                                <span th:text="${ejercicio.id != null ? 'Editar Ejercicio' : 'Nuevo Ejercicio'}"></span>
+                            </h1>
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                                    <li class="breadcrumb-item"><a href="/ejercicios">Ejercicios</a></li>
+                                    <li class="breadcrumb-item active" th:text="${ejercicio.id != null ? 'Editar' : 'Nuevo'}"></li>
+                                </ol>
+                            </nav>
+                        </div>
+                        <a href="/ejercicios" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Volver
+                        </a>
+                    </div>
+
+                    <!-- Formulario -->
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="card shadow">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-edit me-2"></i>
+                                        Información del Ejercicio
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <form th:action="@{/ejercicios/guardar}" th:object="${ejercicio}" method="post">
+                                        <input type="hidden" th:field="*{id}">
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="nombre" class="form-label">
+                                                        <i class="fas fa-dumbbell me-1"></i>
+                                                        Nombre del Ejercicio *
+                                                    </label>
+                                                    <input type="text" class="form-control" 
+                                                           th:field="*{nombre}" 
+                                                           id="nombre" 
+                                                           placeholder="Ej: Press de banca" 
+                                                           required>
+                                                    <div class="form-text">Nombre identificativo del ejercicio</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="grupoMuscular" class="form-label">
+                                                        <i class="fas fa-users me-1"></i>
+                                                        Grupo Muscular *
+                                                    </label>
+                                                    <select class="form-select" th:field="*{grupoMuscular}" id="grupoMuscular" required>
+                                                        <option value="">Seleccionar grupo muscular</option>
+                                                        <option value="PECHO">Pecho</option>
+                                                        <option value="ESPALDA">Espalda</option>
+                                                        <option value="HOMBROS">Hombros</option>
+                                                        <option value="BRAZOS">Brazos</option>
+                                                        <option value="PIERNAS">Piernas</option>
+                                                        <option value="ABDOMEN">Abdomen</option>
+                                                        <option value="CARDIO">Cardio</option>
+                                                        <option value="CUERPO_COMPLETO">Cuerpo completo</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="dificultad" class="form-label">
+                                                        <i class="fas fa-chart-line me-1"></i>
+                                                        Nivel de Dificultad *
+                                                    </label>
+                                                    <select class="form-select" th:field="*{dificultad}" id="dificultad" required>
+                                                        <option value="">Seleccionar dificultad</option>
+                                                        <option value="FACIL">Fácil</option>
+                                                        <option value="INTERMEDIO">Intermedio</option>
+                                                        <option value="AVANZADO">Avanzado</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="equipoNecesario" class="form-label">
+                                                        <i class="fas fa-tools me-1"></i>
+                                                        Equipo Necesario
+                                                    </label>
+                                                    <input type="text" class="form-control" 
+                                                           th:field="*{equipoNecesario}" 
+                                                           id="equipoNecesario" 
+                                                           placeholder="Ej: Mancuernas, banca">
+                                                    <div class="form-text">Equipo o material requerido (opcional)</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="descripcion" class="form-label">
+                                                <i class="fas fa-align-left me-1"></i>
+                                                Descripción del Ejercicio *
+                                            </label>
+                                            <textarea class="form-control" 
+                                                      th:field="*{descripcion}" 
+                                                      id="descripcion" 
+                                                      rows="4" 
+                                                      placeholder="Describe la técnica correcta, músculos trabajados, precauciones..." 
+                                                      required></textarea>
+                                            <div class="form-text">Incluye instrucciones paso a paso y consejos</div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="repeticionesRecomendadas" class="form-label">
+                                                        <i class="fas fa-repeat me-1"></i>
+                                                        Repeticiones Recomendadas
+                                                    </label>
+                                                    <input type="text" class="form-control" 
+                                                           th:field="*{repeticionesRecomendadas}" 
+                                                           id="repeticionesRecomendadas" 
+                                                           placeholder="Ej: 3 series de 10-12 repeticiones">
+                                                    <div class="form-text">Sugerencia de series y repeticiones</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="caloriasQuemadas" class="form-label">
+                                                        <i class="fas fa-fire me-1"></i>
+                                                        Calorías Estimadas
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" 
+                                                               th:field="*{caloriasQuemadas}" 
+                                                               id="caloriasQuemadas" 
+                                                               min="0" max="1000"
+                                                               placeholder="0">
+                                                        <span class="input-group-text">cal/min</span>
+                                                    </div>
+                                                    <div class="form-text">Calorías aproximadas por minuto</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones -->
+                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                            <a href="/ejercicios" class="btn btn-outline-secondary me-md-2">
+                                                <i class="fas fa-times me-2"></i>Cancelar
+                                            </a>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>
+                                                <span th:text="${ejercicio.id != null ? 'Actualizar Ejercicio' : 'Guardar Ejercicio'}"></span>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Información adicional -->
+                            <div class="card mt-3 bg-light border-0">
+                                <div class="card-body">
+                                    <h6 class="text-muted mb-2">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Consejos para crear ejercicios efectivos:
+                                    </h6>
+                                    <ul class="text-muted small mb-0">
+                                        <li>Incluye una descripción detallada de la técnica correcta</li>
+                                        <li>Especifica claramente el grupo muscular principal trabajado</li>
+                                        <li>Menciona las precauciones y contraindicaciones importantes</li>
+                                        <li>Proporciona alternativas para diferentes niveles de experiencia</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

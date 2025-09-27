@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowFit - Dashboard</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--light-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            margin: 4px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .stat-card.danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table th {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+        }
+
+        .table td {
+            padding: 15px;
+            border-color: var(--border-color);
+        }
+
+        .sidebar-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 250px;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+            }
+            .sidebar-fixed {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar-fixed.show {
+                transform: translateX(0);
+            }
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            padding: 12px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar sidebar-fixed d-flex flex-column p-3">
+        <div class="navbar-brand text-white mb-4">
+            <i class="fas fa-dumbbell me-2"></i>
+            FlowFit
+        </div>
+        
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+                <a href="/" class="nav-link" th:classappend="${#request.requestURI == '/' ? 'active' : ''}">
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/clientes" class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/clientes') ? 'active' : ''}">
+                    <i class="bi bi-people me-2"></i>
+                    Clientes
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/entrenadores" class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/entrenadores') ? 'active' : ''}">
+                    <i class="bi bi-person-badge me-2"></i>
+                    Entrenadores
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/ejercicios" class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/ejercicios') ? 'active' : ''}">
+                    <i class="bi bi-activity me-2"></i>
+                    Ejercicios
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/rutinas" class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/rutinas') ? 'active' : ''}">
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Rutinas
+                </a>
+            </li>
+        </ul>
+        
+        <div class="border-top pt-3">
+            <div class="d-flex align-items-center text-white">
+                <i class="bi bi-person-circle fs-4 me-2"></i>
+                <span>Administrador</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 th:text="${pageTitle ?: 'Dashboard'}" class="h3 mb-0"></h1>
+                <small class="text-muted" th:text="${pageSubtitle ?: 'Panel de control principal'}"></small>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary d-md-none" type="button" onclick="toggleSidebar()">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mensajes de alerta -->
+        <div th:if="${mensaje}" class="alert alert-dismissible fade show" 
+             th:classappend="${tipo == 'success' ? 'alert-success' : (tipo == 'error' ? 'alert-danger' : 'alert-info')}" 
+             role="alert">
+            <i th:class="${tipo == 'success' ? 'bi bi-check-circle' : (tipo == 'error' ? 'bi bi-exclamation-triangle' : 'bi bi-info-circle')}" 
+               class="me-2"></i>
+            <span th:text="${mensaje}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Contenido específico de cada página -->
+        <div class="content-area">
+            <div layout:fragment="content">
+                <!-- El contenido específico se insertará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleSidebar() {
+            document.querySelector('.sidebar-fixed').classList.toggle('show');
+        }
+
+        // Cerrar sidebar en móvil al hacer click fuera
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar-fixed');
+            const toggleBtn = event.target.closest('button');
+            
+            if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !toggleBtn) {
+                sidebar.classList.remove('show');
+            }
+        });
+
+        // Auto-cerrar alertas después de 5 segundos
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+    
+    <div layout:fragment="scripts">
+        <!-- Scripts adicionales específicos de cada página -->
+    </div>
+</body>
+</html>
