@@ -155,31 +155,31 @@
         
         <ul class="nav nav-pills flex-column mb-auto">
             <li class="nav-item">
-                <a href="/" class="nav-link active">
+                <a href="../templates/dashboard.html" class="nav-link active">
                     <i class="bi bi-speedometer2 me-2"></i>
                     Dashboard
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/clientes" class="nav-link">
+                <a href="../templates/clientes/lista.html" class="nav-link">
                     <i class="bi bi-people me-2"></i>
                     Clientes
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/entrenadores" class="nav-link">
+                <a href="../templates/clientes/lista.html" class="nav-link">
                     <i class="bi bi-person-badge me-2"></i>
                     Entrenadores
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/ejercicios" class="nav-link">
+                <a href= "../templates/ejercicios/lista.html" class="nav-link">
                     <i class="bi bi-activity me-2"></i>
                     Ejercicios
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/rutinas" class="nav-link">
+                <a href="#" class="nav-link">
                     <i class="bi bi-calendar-check me-2"></i>
                     Rutinas
                 </a>
@@ -301,13 +301,13 @@
                             <i class="bi bi-clock-history me-2"></i>
                             Últimos Clientes
                         </h5>
-                        <a href="/clientes" class="btn btn-sm btn-primary">Ver todos</a>
+                        <a href="../templates/clientes/lista.html" class="btn btn-sm btn-primary">Ver todos</a>
                     </div>
                     <div class="card-body">
                         <div th:if="${#lists.isEmpty(ultimosClientes)}" class="text-center text-muted py-4">
                             <i class="bi bi-inbox fs-1 mb-3"></i>
                             <p>No hay clientes registrados aún</p>
-                            <a href="/clientes/nuevo" class="btn btn-primary">
+                            <a href="../templates/clientes/formulario.html" class="btn btn-primary">
                                 <i class="bi bi-plus-lg me-1"></i>
                                 Agregar primer cliente
                             </a>
@@ -352,25 +352,25 @@
                     <div class="card-body">
                         <div class="row g-3">
                             <div class="col-lg-3 col-md-6">
-                                <a href="/clientes/nuevo" class="btn btn-outline-primary w-100 p-3">
+                                <a href="../templates/clientes/formulario.html" class="btn btn-outline-primary w-100 p-3">
                                     <i class="bi bi-person-plus fs-4 d-block mb-2"></i>
                                     Nuevo Cliente
                                 </a>
                             </div>
                             <div class="col-lg-3 col-md-6">
-                                <a href="/entrenadores/nuevo" class="btn btn-outline-success w-100 p-3">
+                                <a href="../templates/entrendor/formulario.html" class="btn btn-outline-success w-100 p-3">
                                     <i class="bi bi-person-badge fs-4 d-block mb-2"></i>
                                     Nuevo Entrenador
                                 </a>
                             </div>
                             <div class="col-lg-3 col-md-6">
-                                <a href="/ejercicios" class="btn btn-outline-warning w-100 p-3">
+                                <a href="../templates/ejercicios/lista.html" class="btn btn-outline-warning w-100 p-3">
                                     <i class="bi bi-activity fs-4 d-block mb-2"></i>
                                     Gestionar Ejercicios
                                 </a>
                             </div>
                             <div class="col-lg-3 col-md-6">
-                                <a href="/rutinas" class="btn btn-outline-info w-100 p-3">
+                                <a href="../templates/ejercicios/lista.html" class="btn btn-outline-info w-100 p-3">
                                     <i class="bi bi-calendar-check fs-4 d-block mb-2"></i>
                                     Crear Rutina
                                 </a>

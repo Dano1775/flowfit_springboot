@@ -25,19 +25,19 @@
             <div class="col-md-2 bg-white shadow-sm min-vh-100">
                 <div class="p-3">
                     <div class="nav flex-column nav-pills">
-                        <a href="/" class="nav-link mb-2">
+                        <a href="../dashboard.html" class="nav-link mb-2">
                             <i class="fas fa-tachometer-alt me-2"></i>Dashboard
                         </a>
-                        <a href="/clientes" class="nav-link mb-2">
+                        <a href="../clientes/lista.html" class="nav-link mb-2">
                             <i class="fas fa-users me-2"></i>Clientes
                         </a>
-                        <a href="/entrenadores" class="nav-link mb-2">
+                        <a href="../ejercicios" class="nav-link mb-2">
                             <i class="fas fa-user-tie me-2"></i>Entrenadores
                         </a>
-                        <a href="/ejercicios" class="nav-link mb-2 active">
+                        <a href="../ejercicios/lista.html" class="nav-link mb-2 active">
                             <i class="fas fa-dumbbell me-2"></i>Ejercicios
                         </a>
-                        <a href="/rutinas" class="nav-link mb-2">
+                        <a href="#" class="nav-link mb-2">
                             <i class="fas fa-list-check me-2"></i>Rutinas
                         </a>
                     </div>
@@ -53,7 +53,7 @@
                             <i class="fas fa-dumbbell me-2"></i>
                             Gestión de Ejercicios
                         </h1>
-                        <a href="/ejercicios/nuevo" class="btn btn-primary">
+                        <a href="../ejercicios/formulario.html" class="btn btn-primary">
                             <i class="fas fa-plus me-2"></i>Nuevo Ejercicio
                         </a>
                     </div>
@@ -77,7 +77,7 @@
                             <div th:if="${#lists.isEmpty(ejercicios)}" class="text-center py-5">
                                 <i class="fas fa-dumbbell text-muted" style="font-size: 3rem;"></i>
                                 <p class="text-muted mt-3 mb-0">No hay ejercicios registrados</p>
-                                <a href="/ejercicios/nuevo" class="btn btn-primary mt-3">
+                                <a href="../ejercicios/formulario.html" class="btn btn-primary mt-3">
                                     <i class="fas fa-plus me-2"></i>Agregar primer ejercicio
                                 </a>
                             </div>

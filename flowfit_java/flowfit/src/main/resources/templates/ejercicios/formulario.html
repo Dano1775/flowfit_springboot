@@ -25,19 +25,19 @@
             <div class="col-md-2 bg-white shadow-sm min-vh-100">
                 <div class="p-3">
                     <div class="nav flex-column nav-pills">
-                        <a href="/" class="nav-link mb-2">
+                        <a href="../dashboard.html" class="nav-link mb-2">
                             <i class="fas fa-tachometer-alt me-2"></i>Dashboard
                         </a>
-                        <a href="/clientes" class="nav-link mb-2">
+                        <a href="../clientes/lista.html" class="nav-link mb-2">
                             <i class="fas fa-users me-2"></i>Clientes
                         </a>
-                        <a href="/entrenadores" class="nav-link mb-2">
+                        <a href="../entrenador/#" class="nav-link mb-2">
                             <i class="fas fa-user-tie me-2"></i>Entrenadores
                         </a>
-                        <a href="/ejercicios" class="nav-link mb-2 active">
+                        <a href="../ejercicios/lista.html" class="nav-link mb-2 active">
                             <i class="fas fa-dumbbell me-2"></i>Ejercicios
                         </a>
-                        <a href="/rutinas" class="nav-link mb-2">
+                        <a href="#" class="nav-link mb-2">
                             <i class="fas fa-list-check me-2"></i>Rutinas
                         </a>
                     </div>
@@ -56,13 +56,13 @@
                             </h1>
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
-                                    <li class="breadcrumb-item"><a href="/ejercicios">Ejercicios</a></li>
+                                    <li class="breadcrumb-item"><a href="../dashboard.html">Dashboard</a></li>
+                                    <li class="breadcrumb-item"><a href="../ejercicios/lista.html">Ejercicios</a></li>
                                     <li class="breadcrumb-item active" th:text="${ejercicio.id != null ? 'Editar' : 'Nuevo'}"></li>
                                 </ol>
                             </nav>
                         </div>
-                        <a href="/ejercicios" class="btn btn-outline-secondary">
+                        <a href="../ejercicios/lista.html" class="btn btn-outline-secondary">
                             <i class="fas fa-arrow-left me-2"></i>Volver
                         </a>
                     </div>
@@ -199,7 +199,7 @@
 
                                         <!-- Botones -->
                                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                                            <a href="/ejercicios" class="btn btn-outline-secondary me-md-2">
+                                            <a href="../ejercicios/lista.html" class="btn btn-outline-secondary me-md-2">
                                                 <i class="fas fa-times me-2"></i>Cancelar
                                             </a>
                                             <button type="submit" class="btn btn-primary">
